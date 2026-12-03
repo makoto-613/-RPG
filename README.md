@@ -50,7 +50,7 @@ tools/          スプレッドシートとのやり取りの道具
 | `js/system/sound.js` | BGM・効果音を鳴らす |
 | `js/puzzle/render.js` | 謎解きの盤面の絵 |
 | `js/art/enemy.js` | 敵の絵 |
-| `js/novel/visual_state.js` | 廃坑の入口・机や祭壇や枕元の石など、進み具合で見た目が変わる物の状態 |
+| `js/novel/visual_state.js` | 廃坑の入口・机や祭壇の石など、進み具合で見た目が変わる物の状態 |
 | `js/data/stage_data.js` | 物語の場面のデータ：見た目の調整値・場面の一覧 |
 | `js/novel/stage.js` | 物語の場面の描画：背景・立ち絵・演出 |
 | `js/system/shell.js` | 画面の部品：台詞の枠・選択肢・ダイアログ・右上の表示・懐中時計 |
@@ -76,6 +76,7 @@ tools/          スプレッドシートとのやり取りの道具
 - 羊追いの結果（難易度の目安）の境目：`js/data/rules.js` の `HERD_UP`・`HERD_DOWN`・`HERD_SLOW_SEC`
 - 戦闘の数値：`js/battle/battle_rules.js` の先頭の `BT`。難易度ごとの敵の強さは `ENEMY_DIFF`
 - 操作の練習の文：`js/data/story.js` の `tut`。出し方は `js/system/tutorial.js`
+- 物語の絵を差し替える：同じ名前のファイルで上書きする。背景・一枚絵は `assets/novel_bg/`（1440×810）、立ち絵は `assets/character_novel/`（ルノ・アルボ・アミーナは 800×1200、ベッドのアルボは 1100×733、フラメトは 640×740 の `flam_*_cut`）、エンディングの一枚絵は `assets/novel_bg/end_*.webp`（1492×644）。エンディングの絵の右はしの透かし方・位置は `js/system/ending.js` の `ART_EDGE_BY_END`・`ART_SHIFT_BY_END`
 - BGM・効果音：音のファイルは `assets/audio/`。設定は `js/data/audio.js`（シートの書き出し → `tools/audio_from_dump.py`）。新しい音を足すと、`node build.js` が公開用の置き場所 `dist/audio/` と `audio_blobs.json` に自動で書き足します
 
 各ファイルの先頭に「★ 調整用の数値」があり、日本語のコメント付きで数値だけ変えられます。
