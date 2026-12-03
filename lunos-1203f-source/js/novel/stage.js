@@ -52,7 +52,7 @@
       item: null,
       spec: null,
       chars: {},
-      leaving: {}, // 歩いて去っていく人物（消えるまで描く。並びの場所は、次の場面まで残す）
+      leaving: {}, // 去っていく人物（消えるまで描く。並びの場所は、次の場面まで残す）
       enemy: null,
       fadeA: 0,
       fade: null,
@@ -378,11 +378,6 @@
       g.save();
       if (k === 'amina') g.globalAlpha = 0.94 + 0.04 * Math.sin(now / 500); // 回想の人なので、少し透けて揺らぐ
       if (c.la != null) g.globalAlpha *= c.la; // 去っていく人物は薄くなる
-      if (c.ls != null) {
-        dw *= c.ls;
-        dh *= c.ls;
-        bottom -= HB * (1 - c.ls) * 0.35; // 小さくなりながら、少し奥（上）へ
-      }
       if (flip) {
         g.translate(px, 0);
         g.scale(-1, 1);
@@ -662,14 +657,12 @@
         }
         drawNovelPortrait(k, c, slots[k] ?? 0.5, now);
       });
-      // 去っていく人物：奥へ歩きながら、小さく薄くなって消える
+      // 去っていく人物：leave の時間をかけて、薄くなって消える（12月3日：小さくなりながら歩く演出はやめた）
       Object.keys(S.leaving).forEach((k) => {
         const c = S.leaving[k];
         if (c.done) return;
         const q = Math.min(1, (now - c.lt0) / c.lms);
-        c.walk = q < 1;
         c.la = 1 - q;
-        c.ls = 1 - q * ST.VN_LEAVE_SHRINK;
         if (q >= 1) c.done = true;
         else drawNovelPortrait(k, c, slots[k] ?? 0.5, now);
       });
@@ -807,7 +800,7 @@
               S.leaving[k] = Object.assign({}, o, { lt0: nowT(), lms: quick() ? 1 : b.leave * rate() });
             delete base[k];
             return;
-          } // null ＝ その人物を場面から外す（leave：その時間をかけて、奥へ歩いて消える）
+          } // null ＝ その人物を場面から外す（leave：その時間をかけて薄くなって消える。消えたあとも、ほかの人物の立ち位置は次の場面まで変えない）
           if (o && !b.sc && Math.abs(o.x - n.x) > 0.01) {
             n.x0 = o.x;
             n.tx = n.x;
